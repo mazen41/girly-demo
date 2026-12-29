@@ -212,7 +212,12 @@ export default function Page() {
     return Object.keys(e).length === 0;
   };
   const place = () => {
-    if (!validate() || cart.length === 0) return;
+    if (cart.length === 0) return;
+    if (!validate()) {
+      setTimeout(() => document.querySelector(".field .err")
+        ?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+      return;
+    }
     setPlacing(true);
     setTimeout(() => {
       const no = "GJ-" + Math.floor(100000 + Math.random() * 900000);
@@ -230,7 +235,7 @@ export default function Page() {
   );
 
   return (
-    <div>
+    <div className={"view-" + view}>
       <div className="ribbon">{t.ship} · <b>{t.orderNow}</b> · {t.demo}</div>
       <header>
         <div className="wrap hbar">
@@ -379,7 +384,7 @@ export default function Page() {
                 ))}
                 {form.pay === "card" && (<>
                   {F("cardNo", t.cardNo, { inputMode: "numeric", placeholder: "4242 4242 4242 4242" })}
-                  <div className="frow">{F("cardExp", t.cardExp, { placeholder: "MM/YY" })}{F("cardCvv", t.cardCvv, { inputMode: "numeric", placeholder: "123" })}</div>
+                  <div className="frow frow-2">{F("cardExp", t.cardExp, { placeholder: "MM/YY" })}{F("cardCvv", t.cardCvv, { inputMode: "numeric", placeholder: "123" })}</div>
                 </>)}
                 <div className="note">{t.policy}</div>
               </div>
@@ -398,6 +403,11 @@ export default function Page() {
                 {placing ? t.placing : t.place}</button>
               <button className="btn ghost fullbtn" onClick={() => go("home")}>{t.cont}</button>
             </div>
+          </div>
+          <div className="co-bar">
+            <div className="co-bar-total"><span>{t.total}</span><b>{money(total)}</b></div>
+            <button className="btn" disabled={placing || cart.length === 0} onClick={place}>
+              {placing ? t.placing : t.place}</button>
           </div>
         </div>
       )}

@@ -2,7 +2,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--cream:#fff8f6;--blush:#fdeef2;--pink:#f6c6d6;--rose:#b03060;--deep:#6d1f3f;--gold:#b98a2f;--gold2:#e7c877;--ink:#40222e}
 html{scroll-behavior:smooth}
-body{font-family:'Rubik',system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+html,body{overflow-x:clip;max-width:100%}
+body{font-family:'Rubik',system-ui,sans-serif;background:var(--cream);color:var(--ink)}
 img{display:block;max-width:100%}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 a{color:inherit;text-decoration:none}
@@ -23,7 +24,7 @@ header{position:sticky;top:0;z-index:60;background:rgba(255,248,246,.92);backdro
 .hicons{display:flex;gap:8px;align-items:center}
 .iconbtn{width:42px;height:42px;border-radius:50%;border:1px solid #efc9d6;background:#fff;display:grid;place-items:center;font-size:18px;position:relative;transition:.2s}
 .iconbtn:hover{border-color:var(--rose);transform:translateY(-1px)}
-.badge{position:absolute;top:-5px;inset-inline-end:-5px;background:var(--rose);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
+.badge{position:absolute;top:-4px;inset-inline-end:-2px;background:var(--rose);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
 .langbtn{border:1px solid #efc9d6;background:#fff;border-radius:99px;padding:9px 14px;font-weight:800;font-size:13px;color:var(--rose)}
 /* hero */
 .hero{position:relative;background:radial-gradient(900px 500px at 85% -10%,#ffdfe9,transparent),radial-gradient(700px 420px at 0% 110%,#fbe3c8,transparent),var(--blush);overflow:hidden}
@@ -67,7 +68,7 @@ section{padding:64px 0 10px}
 .pill:hover{border-color:var(--rose)}
 .pill.on{background:var(--rose);color:#fff;border-color:var(--rose);box-shadow:0 10px 22px rgba(176,48,96,.3)}
 .searchbar{max-width:460px;margin:0 auto 30px;display:flex;background:#fff;border:1.5px solid #f0d2dd;border-radius:99px;overflow:hidden}
-.searchbar input{flex:1;border:none;outline:none;padding:13px 20px;font-family:inherit;font-size:15px;background:transparent}
+.searchbar input{flex:1;min-width:0;border:none;outline:none;padding:13px 20px;font-family:inherit;font-size:16px;background:transparent}
 .searchbar span{padding:13px 18px;color:var(--rose)}
 /* grid */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-bottom:20px}
@@ -135,7 +136,9 @@ footer a:hover{color:#fff}
 .qty{display:flex;align-items:center;gap:9px;margin-top:7px}
 .qty button{width:27px;height:27px;border-radius:50%;background:var(--blush);color:var(--rose);font-weight:800}
 .rm{margin-inline-start:auto;color:#c08a9d;font-size:18px;align-self:flex-start}
-.totrow{display:flex;justify-content:space-between;padding:7px 2px;font-size:15px;color:#6b4353}
+.totrow{display:flex;justify-content:space-between;gap:12px;padding:7px 2px;font-size:15px;color:#6b4353}
+.totrow>span:first-child{min-width:0;overflow-wrap:break-word}
+.totrow>span:last-child{white-space:nowrap;flex:none}
 .totrow.grand{font-size:19px;font-weight:800;color:var(--deep);border-top:1.5px dashed #efc9d6;margin-top:8px;padding-top:13px}
 .fullbtn{width:100%;text-align:center;margin-top:16px}
 .empty{text-align:center;padding:44px 10px;color:#9a7282}
@@ -158,7 +161,7 @@ footer a:hover{color:#fff}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:13.5px;font-weight:700;color:#7a4a5c;margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;border:1.5px solid #efd3de;border-radius:14px;padding:13px 15px;font-family:inherit;font-size:15px;background:#fffdfd;outline:none;transition:.2s}
+.field input,.field select,.field textarea{width:100%;min-width:0;border:1.5px solid #efd3de;border-radius:14px;padding:13px 15px;font-family:inherit;font-size:16px;min-height:50px;background:#fffdfd;outline:none;transition:.2s}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--rose)}
 .field .err{color:#c0392b;font-size:12.5px;margin-top:5px;font-weight:600}
 .payopt{display:flex;gap:13px;align-items:flex-start;border:1.5px solid #efd3de;border-radius:18px;padding:16px;margin-bottom:12px;cursor:pointer;transition:.2s;background:#fff}
@@ -171,7 +174,9 @@ footer a:hover{color:#fff}
 .summary{position:sticky;top:96px}
 .sitem{display:flex;gap:11px;align-items:center;padding:9px 0;border-bottom:1px solid #fae7ee}
 .sitem img{width:50px;height:60px;object-fit:cover;border-radius:11px}
-.sitem h4{font-size:13.5px;color:var(--deep);line-height:1.35}
+.sitem>div{min-width:0;flex:1}
+.sitem b{white-space:nowrap;flex:none}
+.sitem h4{font-size:13.5px;color:var(--deep);line-height:1.35;overflow-wrap:break-word}
 .sitem span{font-size:12.5px;color:#9a7282}
 .note{font-size:13px;color:#8a5a6d;line-height:1.7;background:var(--blush);border-radius:14px;padding:12px 15px;margin-top:14px}
 /* confirmation */
@@ -181,7 +186,7 @@ footer a:hover{color:#fff}
 .orderno{display:inline-block;background:#fff;border:1.5px dashed var(--rose);color:var(--rose);font-weight:800;font-size:19px;border-radius:16px;padding:13px 28px;margin:20px 0;letter-spacing:.04em}
 .confirm p{color:#6b4353;line-height:1.85}
 .wa{display:inline-flex;gap:9px;align-items:center;background:#22a55b;color:#fff;font-weight:800;padding:14px 28px;border-radius:99px;margin-top:24px;box-shadow:0 12px 26px rgba(34,165,91,.3)}
-.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--deep);color:#fff;font-weight:700;padding:13px 26px;border-radius:99px;z-index:99;box-shadow:0 16px 34px rgba(0,0,0,.25);animation:up .3s ease;font-size:15px;white-space:nowrap}
+.toast{pointer-events:none;position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--deep);color:#fff;font-weight:700;padding:13px 26px;border-radius:99px;z-index:99;box-shadow:0 16px 34px rgba(0,0,0,.25);animation:up .3s ease;font-size:15px;max-width:calc(100vw - 32px);text-align:center}
 @media(max-width:900px){
  .grid{grid-template-columns:repeat(2,1fr);gap:13px}
  .hero-in{grid-template-columns:1fr;padding:36px 0 50px;text-align:center}
@@ -196,4 +201,55 @@ footer a:hover{color:#fff}
  .mbar{display:block}
  .frow{grid-template-columns:1fr}
  section{padding-top:46px}
+}
+
+/* sticky checkout bar (phone) */
+.co-bar{display:none}
+@media(max-width:900px){
+ .view-checkout .mbar,.view-confirm .mbar{display:none}
+ .co-bar{display:flex;align-items:center;gap:14px;position:fixed;bottom:0;left:0;right:0;z-index:70;
+   background:rgba(255,248,246,.97);backdrop-filter:blur(10px);border-top:1px solid #f0d2dd;
+   padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+ .co-bar-total{display:flex;flex-direction:column;line-height:1.25;flex:none}
+ .co-bar-total span{font-size:12px;font-weight:700;color:#8a5a6d}
+ .co-bar-total b{font-size:19px;color:var(--deep);white-space:nowrap}
+ .co-bar .btn{flex:1;min-height:54px;padding:14px 12px;font-size:16px}
+ .summary .btn.fullbtn:not(.ghost){display:none}
+}
+@media(max-width:640px){
+ .wrap{padding:0 14px}
+ .ribbon{font-size:12px;line-height:1.55;padding:7px 10px}
+ .hbar{gap:8px;padding:8px 0}
+ .logo .script{font-size:29px;white-space:nowrap}
+ .logo small{letter-spacing:.3em;text-indent:.3em}
+ .hicons{gap:6px}
+ .iconbtn{width:44px;height:44px;flex:none}
+ .langbtn{min-height:44px;padding:9px 13px;flex:none}
+ .checkout{padding:24px 0 118px}
+ .checkout .sec-head{margin-bottom:18px}
+ .checkout .sec-head .script{font-size:32px}
+ .checkout .sec-head h2{font-size:26px}
+ .panel{padding:20px 16px;border-radius:22px;margin-bottom:14px}
+ .panel h3{font-size:17.5px;margin-bottom:14px}
+ .frow{gap:0}
+ .frow-2{grid-template-columns:1fr 1fr;gap:12px}
+ .field{margin-bottom:12px}
+ .field label{font-size:14px}
+ .payopt{padding:14px;min-height:58px;align-items:center}
+ .payopt p{font-size:13px}
+ .btn.fullbtn{min-height:54px}
+ .summary .sitem img{width:46px;height:56px}
+ .confirm{padding:36px 0 70px}
+ .confirm h2{font-size:27px}
+ .orderno{font-size:17px;padding:12px 20px;max-width:100%}
+ .wa{max-width:100%;justify-content:center;text-align:center}
+ .drawer{padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+ .citem h4{overflow-wrap:break-word}
+ .qty button{width:34px;height:34px}
+ .qv .txt{padding:22px 18px 28px}
+ .toast{bottom:auto;top:calc(118px + env(safe-area-inset-top));width:max-content}
+ .card h3{font-size:15px}
+ .price-row{flex-wrap:wrap;gap:8px}
+ footer{padding-bottom:104px}
+ .view-checkout footer,.view-confirm footer{padding-bottom:52px}
 }
